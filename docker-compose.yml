@@ -1,0 +1,87 @@
+services:
+  # --- DATABASES ---
+  mysql:
+    image: mysql:8.0
+    restart: always
+    container_name: pms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: user_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - pms-network
+
+  mongo:
+    image: mongo:latest
+    restart: always
+    container_name: pms-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - pms-network
+
+  # --- BACKEND MICROSERVICES ---
+  user-service:
+    restart: always
+    build: ./user-service
+    container_name: pms-user-service
+    ports:
+      - "8080:8080"
+    environment:
+      # Updated to use container name 'pms-mysql' for consistency
+      SPRING_DATASOURCE_URL: jdbc:mysql://pms-mysql:3306/user_db?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - mysql
+    networks:
+      - pms-network
+
+  team-service:
+    build: ./team-service
+    container_name: pms-team-service
+    restart: always
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongo
+    networks:
+      - pms-network
+
+  task-service:
+    build: ./task-service
+    container_name: pms-task-service
+    restart: always
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mongo
+    networks:
+      - pms-network
+
+  # --- FRONTEND ---
+  frontend-ui:
+    restart: always
+    build: ./frontend-ui
+    container_name: pms-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - user-service
+      - team-service
+      - task-service
+    networks:
+      - pms-network
+
+volumes:
+  mysql_data:
+  mongo_data:
+
+networks:
+  pms-network:
+    driver: bridge

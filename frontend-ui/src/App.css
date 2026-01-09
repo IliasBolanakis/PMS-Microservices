@@ -1,0 +1,101 @@
+/* --- GLOBAL THEME: White & Light Blue --- */
+:root {
+    --primary-blue: #4A90E2;       /* Soft Professional Blue */
+    --light-bg: #F0F4F8;           /* Very Light Blue-Grey Background */
+    --text-dark: #2C3E50;          /* Dark Blue-Grey Text (Softer than black) */
+    --card-radius: 16px;           /* Smooth Curves */
+    --btn-radius: 50px;            /* Pill-shaped buttons */
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- CARDS: Smooth & Floating --- */
+.card {
+    border: none; /* Remove harsh borders */
+    border-radius: var(--card-radius);
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Soft shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden; /* Keeps the header inside the curves */
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.15); /* Blue glow on hover */
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: 700;
+    padding: 15px 20px;
+    color: var(--primary-blue);
+}
+
+/* --- BUTTONS: Smooth & Blue --- */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border: none;
+    border-radius: var(--btn-radius);
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #357ABD; /* Slightly darker blue */
+    transform: scale(1.05);
+}
+
+.btn-outline-primary {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    border-radius: var(--btn-radius);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+/* --- INPUTS: Clean & Rounded --- */
+.form-control {
+    border-radius: 12px;
+    border: 2px solid #e0e6ed;
+    background-color: #fcfcfc;
+    padding: 10px 15px;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+    background-color: white;
+}
+
+/* --- BADGES: Soft Colors --- */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.bg-success {
+    background-color: #d1fae5 !important;
+    color: #065f46;
+}
+
+.bg-danger {
+    background-color: #fee2e2 !important;
+    color: #991b1b;
+}
+
+/* --- ADMIN PANEL SPECIFIC --- */
+.table thead th {
+    border-bottom: 2px solid var(--primary-blue);
+    color: var(--text-dark);
+}
