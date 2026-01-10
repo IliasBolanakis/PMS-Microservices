@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // --- Configuration ---
-const SERVER_IP = "http://localhost"; // External IP
+const SERVER_IP = "http://34.140.231.32"; // External IP is 34.140.231.32
 
 // CRITICAL FIX: Added "/api" because Java Controller has @RequestMapping("/api/users")
 const USER_API_URL = `${SERVER_IP}:8080/api/users`;

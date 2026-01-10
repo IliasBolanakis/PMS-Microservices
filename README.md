@@ -50,8 +50,8 @@ A full-stack, **Jira-like** microservices-based web application designed for tea
 
 This project follows a **REST API** architecture where the frontend and backend are completely decoupled.
 
-* **User Service (Port 8081):** Manages authentication, user registration, and administrative actions.
-* **Team Service (Port 8083):** Manages team creation, membership logic, and assigning leaders.
+* **User Service (Port 8080):** Manages authentication, user registration, and administrative actions.
+* **Team Service (Port 8081):** Manages team creation, membership logic, and assigning leaders.
 * **Task Service (Port 8082):** Manages tasks, comments, file attachments, and real-time notifications.
 * **Frontend UI (Port 3000):** A Single Page Application (SPA) that consumes the REST APIs.
 
