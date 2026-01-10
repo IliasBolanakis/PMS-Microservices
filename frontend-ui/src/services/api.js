@@ -1,10 +1,13 @@
 import axios from 'axios';
 
 // --- Configuration ---
-// These match the ports defined in application.properties
-const USER_API_URL = "http://34.140.231.32:8080/api/users";
-const TEAM_API_URL = "http://34.140.231.32:8081/api/teams";
-const TASK_API_URL = "http://34.140.231.32:8082/api/tasks";
+const SERVER_IP = "http://34.140.231.32"; // Your External IP
+
+// 1. Ports corrected (8081, 8082, 8083)
+// 2. Removed "/api" based on your feedback
+const USER_API_URL = `${SERVER_IP}:8081/users`;
+const TEAM_API_URL = `${SERVER_IP}:8083/teams`;
+const TASK_API_URL = `${SERVER_IP}:8082/tasks`;
 
 // Helper to get the JWT token from browser storage
 const getAuthHeader = () => {
@@ -114,7 +117,7 @@ export const uploadTaskAttachment = (taskId, file, username) => {
 };
 
 // --- NOTIFICATION SERVICE ---
-const NOTIFICATION_API_URL = "http://localhost:8082/api/notifications";
+const NOTIFICATION_API_URL = `${SERVER_IP}:8082/notifications`;
 
 export const getNotifications = (username) => {
     return axios.get(`${NOTIFICATION_API_URL}?username=${username}`, { headers: getAuthHeader() });
