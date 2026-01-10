@@ -1,11 +1,11 @@
 import axios from 'axios';
 
 // --- Configuration ---
-const SERVER_IP = "localhost"; // Your External IP
+const SERVER_IP = "http://localhost"; // External IP
 
 // CRITICAL FIX: Added "/api" because Java Controller has @RequestMapping("/api/users")
-const USER_API_URL = `${SERVER_IP}:8081/api/users`;
-const TEAM_API_URL = `${SERVER_IP}:8083/api/teams`;
+const USER_API_URL = `${SERVER_IP}:8080/api/users`;
+const TEAM_API_URL = `${SERVER_IP}:8081/api/teams`;
 const TASK_API_URL = `${SERVER_IP}:8082/api/tasks`;
 
 
