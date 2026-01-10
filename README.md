@@ -111,8 +111,8 @@ To ensure data integrity and secure access, the application implements the follo
 
 4.  **Access the Application**
     * **Frontend:** Open [http://localhost:3000](http://localhost:3000) in your web browser.
-    * **API Documentation (Optional):** Backend services are accessible via ports `8081`, `8082`, and `8083`.
-
+    * **CHANGE THE IP IN api.js** to `localhost` since the github repository has the external ip.
+    * **API Documentation (Optional):** Backend services are accessible via ports `8080`, `8081`, and `8082`. 
 ---
 
 ## Default Credentials
