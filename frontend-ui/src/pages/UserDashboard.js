@@ -5,7 +5,7 @@ import TaskPieChart from '../components/TaskPieChart';
 
 import {
     getAllUsers, getAllTeams, createTeam, addTeamMember, deleteTeam, getMyTasks, activateUser,
-    getNotifications, markNotificationRead
+    getNotifications, markNotificationRead, SERVER_IP
 } from '../services/api';
 
 const UserDashboard = ({ user, onLogout }) => {
@@ -29,7 +29,7 @@ const UserDashboard = ({ user, onLogout }) => {
 
             // 2. Real-Time Notifications (SSE)
             // Ensure Task Service runs on 8082
-            const eventSource = new EventSource(`http://localhost:8082/api/notifications/stream?username=${user.username}`);
+            const eventSource = new EventSource(`http://${SERVER_IP}:8082/api/notifications/stream?username=${user.username}`);
 
             eventSource.addEventListener("notification", (event) => {
                 const newNote = JSON.parse(event.data);
