@@ -19,7 +19,7 @@ public class CorsConfig {
     /**
      * Defines the CORS configuration bean.
      * <p>
-     * Specifically allows requests from the React frontend (running at http://localhost:3000)
+     * Specifically allows requests from the React frontend (running at http://localhost:3000 or external ip)
      * to access all endpoints ("/**") of this service. It permits standard HTTP methods
      * (GET, POST, PUT, DELETE, OPTIONS) and allows all headers (needed for JWT authorization).
      * </p>
@@ -32,7 +32,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // Apply to all endpoints
-                        .allowedOrigins("http://localhost:3000") // Allow Frontend
+                        .allowedOrigins("*") // Allow Frontend
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Allow these actions
                         .allowedHeaders("*") // Allow all headers (Tokens, etc.)
                         .allowCredentials(true);
