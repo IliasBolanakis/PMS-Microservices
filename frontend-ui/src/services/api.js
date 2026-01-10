@@ -3,11 +3,11 @@ import axios from 'axios';
 // --- Configuration ---
 const SERVER_IP = "http://34.140.231.32"; // Your External IP
 
-// 1. Ports corrected (8081, 8082, 8083)
-// 2. Removed "/api" based on your feedback
-const USER_API_URL = `${SERVER_IP}:8081/users`;
-const TEAM_API_URL = `${SERVER_IP}:8083/teams`;
-const TASK_API_URL = `${SERVER_IP}:8082/tasks`;
+// CRITICAL FIX: Added "/api" because your Java Controller has @RequestMapping("/api/users")
+const USER_API_URL = `${SERVER_IP}:8081/api/users`;
+const TEAM_API_URL = `${SERVER_IP}:8083/api/teams`;
+const TASK_API_URL = `${SERVER_IP}:8082/api/tasks`;
+
 
 // Helper to get the JWT token from browser storage
 const getAuthHeader = () => {
@@ -116,8 +116,8 @@ export const uploadTaskAttachment = (taskId, file, username) => {
     return axios.post(`${TASK_API_URL}/${taskId}/attachments?username=${username}`, formData, { headers: getAuthHeader() });
 };
 
-// --- NOTIFICATION SERVICE ---
-const NOTIFICATION_API_URL = `${SERVER_IP}:8082/notifications`;
+// Notification Service
+const NOTIFICATION_API_URL = `${SERVER_IP}:8082/api/notifications`;
 
 export const getNotifications = (username) => {
     return axios.get(`${NOTIFICATION_API_URL}?username=${username}`, { headers: getAuthHeader() });
