@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
 import axios from 'axios';
+import {SERVER_IP} from "../services/api";
 
 // Register specific Chart.js components to reduce bundle size
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -14,7 +15,7 @@ const TaskPieChart = ({ teamId }) => {
             try {
                 // IMPORTANT: Ensure this URL matches your Task Service location
                 const token = localStorage.getItem("jwt_token");
-                const response = await axios.get(`http://localhost:8082/api/tasks/stats/${teamId}`, {
+                const response = await axios.get(`http://${SERVER_IP}:8082/api/tasks/stats/${teamId}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
@@ -52,7 +53,7 @@ const TaskPieChart = ({ teamId }) => {
 
     if (!chartData) return <div className="text-center p-3">Loading Chart...</div>;
 
-    // Check if there is no data at all 
+    // Check if there is no data at all
     const totalTasks = chartData.datasets[0].data.reduce((a, b) => a + b, 0);
     if (totalTasks === 0) return <div className="text-center text-muted p-3">No tasks created yet.</div>;
 
