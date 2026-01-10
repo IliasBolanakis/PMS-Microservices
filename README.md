@@ -22,7 +22,7 @@ A full-stack, **Jira-like** microservices-based web application designed for tea
 * **File Attachments:** Task assignees can upload binary files (PDFs, Images) directly to tasks for better context sharing.
 * **Interactive Comments:** Team members can discuss specific tasks via timestamped comments.
 * **Admin Dashboard:** A dedicated interface for administrators to approve new user registrations and oversee system teams.
-* **Tak Progress Vizualitation:** Each Team can see via Pie chart its task progress
+* **Tak Progress Visualization:** Each Team can see via Pie chart its task progress.
 ---
 
 ## Tech Stack
