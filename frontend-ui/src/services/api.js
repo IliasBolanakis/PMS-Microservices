@@ -2,9 +2,9 @@ import axios from 'axios';
 
 // --- Configuration ---
 // These match the ports defined in application.properties
-const USER_API_URL = "http://localhost:8080/api/users";
-const TEAM_API_URL = "http://localhost:8081/api/teams";
-const TASK_API_URL = "http://localhost:8082/api/tasks";
+const USER_API_URL = "http://34.140.231.32:8080/api/users";
+const TEAM_API_URL = "http://34.140.231.32:8081/api/teams";
+const TASK_API_URL = "http://34.140.231.32:8082/api/tasks";
 
 // Helper to get the JWT token from browser storage
 const getAuthHeader = () => {
