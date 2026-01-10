@@ -31,10 +31,13 @@ public class CorsConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**") // Apply to all endpoints
-                        .allowedOrigins("*") // Allow Frontend
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Allow these actions
-                        .allowedHeaders("*") // Allow all headers (Tokens, etc.)
+                registry.addMapping("/**")
+                        .allowedOrigins(
+                                "http://localhost:3000",      // Allows locally
+                                "http://34.140.231.32:3000"   // Allows the Cloud Site
+                        )
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                        .allowedHeaders("*")
                         .allowCredentials(true);
             }
         };
