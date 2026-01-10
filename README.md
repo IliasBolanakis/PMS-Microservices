@@ -78,7 +78,7 @@ To ensure data integrity and secure access, the application implements the follo
 
 1.  **Clone the Repository**
     ```bash
-    git clone [https://github.com/yourusername/task-manager.git](https://github.com/yourusername/task-manager.git)
+    git clone [https://github.com/IliasBolanakis/PMS-Microservices.git](https://github.com/IliasBolanakis/PMS-Microservices.git)
     cd task-manager
     ```
 
