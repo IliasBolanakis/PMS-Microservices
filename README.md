@@ -82,14 +82,34 @@ To ensure data integrity and secure access, the application implements the follo
     cd task-manager
     ```
 
-2.  **Start the Application**
+2.  **Create Jars**
+    ```bash
+    cd ~/PMS-Microservices
+    
+    # 1. Rebuild User Service
+    cd user-service
+    mvn clean package -DskipTests
+    cd ..
+    
+    # 2. Rebuild Task Service
+    cd task-service
+    mvn clean package -DskipTests
+    cd ..
+    
+    # 3. Rebuild Team Service
+    cd team-service
+    mvn clean package -DskipTests
+    cd ..
+    ```
+
+3.  **Start the Application**
     Run the following command in the root directory (where `docker-compose.yml` is located):
     ```bash
     docker compose up -d --build
     ```
     *This command compiles the source code, builds the Docker images, and starts the services.*
 
-3.  **Access the Application**
+4.  **Access the Application**
     * **Frontend:** Open [http://localhost:3000](http://localhost:3000) in your web browser.
     * **API Documentation (Optional):** Backend services are accessible via ports `8081`, `8082`, and `8083`.
 
