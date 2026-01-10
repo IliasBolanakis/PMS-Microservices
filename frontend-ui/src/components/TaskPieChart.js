@@ -15,7 +15,7 @@ const TaskPieChart = ({ teamId }) => {
             try {
                 // IMPORTANT: Ensure this URL matches your Task Service location
                 const token = localStorage.getItem("jwt_token");
-                const response = await axios.get(`http://${SERVER_IP}:8082/api/tasks/stats/${teamId}`, {
+                const response = await axios.get(`${SERVER_IP}:8082/api/tasks/stats/${teamId}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
