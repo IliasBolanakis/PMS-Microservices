@@ -3,6 +3,7 @@ package com.iliasbolan.taskservice.controller;
 import com.iliasbolan.taskservice.entity.Task;
 import com.iliasbolan.taskservice.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -140,5 +141,18 @@ public class TaskController {
     @GetMapping("/assigned")
     public List<Task> getAssignedTasks(@RequestParam String username) {
         return taskService.getTasksAssignedTo(username);
+    }
+
+    /**
+     * Retrieves task statistics for a specific team to power dashboard visualizations.
+     * Returns the count of tasks broken down by status.
+     *
+     * @param teamId The ID of the team.
+     * @return A ResponseEntity containing a Map of status counts (e.g., {"TO_DO": 5, "DONE": 2}).
+     */
+    @GetMapping("/stats/{teamId}")
+    public ResponseEntity<Map<String, Long>> getTeamStats(@PathVariable String teamId) {
+        Map<String, Long> stats = taskService.getTaskStatistics(teamId);
+        return ResponseEntity.ok(stats);
     }
 }

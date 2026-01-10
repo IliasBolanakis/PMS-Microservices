@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import TaskBoard from './TaskBoard';
 import MyTasks from './MyTasks';
+import TaskPieChart from '../components/TaskPieChart';
+
 import {
     getAllUsers, getAllTeams, createTeam, addTeamMember, deleteTeam, getMyTasks, activateUser,
-    getNotifications, markNotificationRead // <--- New Imports
+    getNotifications, markNotificationRead
 } from '../services/api';
 
 const UserDashboard = ({ user, onLogout }) => {
@@ -11,7 +13,7 @@ const UserDashboard = ({ user, onLogout }) => {
     const [users, setUsers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [myTasks, setMyTasks] = useState([]);
-    const [notifications, setNotifications] = useState([]); // <--- Notification State
+    const [notifications, setNotifications] = useState([]);
     const [showNotifDropdown, setShowNotifDropdown] = useState(false);
 
     const [selectedTeam, setSelectedTeam] = useState(null);
@@ -22,30 +24,22 @@ const UserDashboard = ({ user, onLogout }) => {
 
     useEffect(() => {
         if (user) {
-            // 1. Initial Data Load (Synchronous)
+            // 1. Initial Data Load
             fetchData();
 
-            // 2. REAL-TIME NOTIFICATIONS (Asynchronous Bonus)
-            // Opens a persistent connection to the backend stream
+            // 2. Real-Time Notifications (SSE)
+            // Ensure Task Service runs on 8082
             const eventSource = new EventSource(`http://localhost:8082/api/notifications/stream?username=${user.username}`);
 
-            // Listen for events named "notification"
             eventSource.addEventListener("notification", (event) => {
                 const newNote = JSON.parse(event.data);
-
-                // Update state immediately without refreshing
                 setNotifications(prev => [newNote, ...prev]);
-
-                // Optional: Play sound or show alert
-                console.log("Real-time update received:", newNote.message);
             });
 
             eventSource.onerror = () => {
-                // Handle connection errors (or page navigation) by closing cleanly
                 eventSource.close();
             };
 
-            // Cleanup: Close connection when component unmounts
             return () => {
                 eventSource.close();
             };
@@ -65,7 +59,6 @@ const UserDashboard = ({ user, onLogout }) => {
             const tasksRes = await getMyTasks(user.username);
             setMyTasks(tasksRes.data);
 
-            // Fetch Notifications
             loadNotifications();
         } catch (error) { console.error("Data Load Error", error); }
     };
@@ -79,11 +72,11 @@ const UserDashboard = ({ user, onLogout }) => {
 
     const handleReadNotification = async (id) => {
         await markNotificationRead(id);
-        loadNotifications(); // Refresh list
+        loadNotifications();
     };
 
     // --- Helpers ---
-    const unreadCount = notifications.filter(n => !n.read).length; // Backend field is 'read' (boolean)
+    const unreadCount = notifications.filter(n => !n.read).length;
 
     const stats = {
         totalTeams: teams.length,
@@ -91,7 +84,7 @@ const UserDashboard = ({ user, onLogout }) => {
         completedTasks: myTasks.filter(t => t.status === 'DONE').length
     };
 
-    // --- Handlers (Existing) ---
+    // --- Handlers ---
     const handleCreateTeam = async (e) => {
         e.preventDefault();
         try {
@@ -115,7 +108,7 @@ const UserDashboard = ({ user, onLogout }) => {
 
     const handleActivateUser = async (id) => { await activateUser(id); fetchData(); };
 
-    // --- Render Views (Same as before) ---
+    // --- Views ---
     const renderDashboard = () => (
         <div className="row g-4">
             <div className="col-md-4"><div className="card p-3 text-center border-0 shadow-sm"><h3 className="text-primary">{stats.totalTeams}</h3><p className="text-muted">Active Teams</p></div></div>
@@ -136,6 +129,12 @@ const UserDashboard = ({ user, onLogout }) => {
                         <div className="card-body">
                             <small className="text-muted">{team.description}</small>
                             <div className="mt-2 text-muted small">Leader: {team.leader}</div>
+
+                            {/* PIE CHART */}
+                            <div className="my-3 d-flex justify-content-center">
+                                <TaskPieChart teamId={team.id} />
+                            </div>
+
                             <h6 className="mt-2 text-muted small">Members:</h6>
                             <ul className="list-group list-group-flush mb-3">{team.members?.map((m,i)=><li key={i} className="list-group-item p-1 small">{m}</li>)}</ul>
                             {team.leader === user.username && (
@@ -157,18 +156,16 @@ const UserDashboard = ({ user, onLogout }) => {
 
     return (
         <div className="container mt-4">
-            {/* --- HEADER WITH NOTIFICATIONS --- */}
+            {/* HEADER */}
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h2 className="fw-bold">Welcome, {user.name || user.username}</h2>
                 <div className="d-flex align-items-center gap-3">
-                    {/* NOTIFICATION BELL */}
+                    {/* NOTIFICATIONS */}
                     <div className="position-relative">
                         <button className="btn btn-light border position-relative" onClick={() => setShowNotifDropdown(!showNotifDropdown)}>
                             🔔
                             {unreadCount > 0 && <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{unreadCount}</span>}
                         </button>
-
-                        {/* DROPDOWN */}
                         {showNotifDropdown && (
                             <div className="position-absolute end-0 mt-2 bg-white shadow rounded border p-2" style={{ width: '300px', zIndex: 1000 }}>
                                 <h6 className="border-bottom pb-2">Notifications</h6>
@@ -185,12 +182,11 @@ const UserDashboard = ({ user, onLogout }) => {
                             </div>
                         )}
                     </div>
-
                     <button onClick={onLogout} className="btn btn-outline-danger">Logout</button>
                 </div>
             </div>
 
-            {/* TABS */}
+            {/* NAV TABS */}
             <ul className="nav nav-pills mb-4">
                 <li className="nav-item"><button className={`nav-link ${activeTab === 'DASHBOARD' ? 'active' : ''}`} onClick={() => setActiveTab('DASHBOARD')}>📊 Dashboard</button></li>
                 <li className="nav-item"><button className={`nav-link ${activeTab === 'TEAMS' ? 'active' : ''}`} onClick={() => setActiveTab('TEAMS')}>👥 Teams</button></li>

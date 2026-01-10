@@ -1,12 +1,16 @@
 package com.iliasbolan.taskservice.service;
 
 import com.iliasbolan.taskservice.entity.Task;
+import com.iliasbolan.taskservice.entity.Task.TaskStatus;
 import com.iliasbolan.taskservice.repository.TaskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
 import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * Service class containing business logic for Task management.
@@ -193,5 +197,24 @@ public class TaskService {
         }
 
         return savedTask;
+    }
+
+    /**
+     * Aggregates task statistics for a specific team.
+     * Queries the database for the count of tasks in each lifecycle state
+     * (TO_DO, IN_PROGRESS, DONE) to populate visual charts.
+     *
+     * @param teamId The ID of the team to generate statistics for.
+     * @return A Map containing the status name as the key and the task count as the value.
+     */
+    public Map<String, Long> getTaskStatistics(String teamId) {
+        Map<String, Long> stats = new HashMap<>();
+
+        // Fetch counts for each enum constant
+        stats.put("TO_DO", taskRepository.countByTeamIdAndStatus(teamId, TaskStatus.TO_DO));
+        stats.put("IN_PROGRESS", taskRepository.countByTeamIdAndStatus(teamId, TaskStatus.IN_PROGRESS));
+        stats.put("DONE", taskRepository.countByTeamIdAndStatus(teamId, TaskStatus.DONE));
+
+        return stats;
     }
 }

@@ -1,6 +1,7 @@
 package com.iliasbolan.taskservice.repository;
 
 import com.iliasbolan.taskservice.entity.Task;
+import com.iliasbolan.taskservice.entity.Task.TaskStatus;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import java.util.List;
 
@@ -25,4 +26,15 @@ public interface TaskRepository extends MongoRepository<Task, String> {
      * @return A list of tasks assigned to this user.
      */
     List<Task> findByAssignedTo(String username);
+
+    /**
+     * Counts the number of tasks associated with a specific team and status.
+     * Used to generate statistics for the dashboard pie chart.
+     *
+     * @param teamId The unique identifier of the team.
+     * @param status The status of the tasks to count (TO_DO, IN_PROGRESS, DONE).
+     * @return The count of tasks matching the criteria.
+     */
+    long countByTeamIdAndStatus(String teamId, TaskStatus status);
+
 }
